@@ -1,12 +1,10 @@
 from pages.base_page import BasePage
 from locators.main_page_locators import MainPageLocators
-from data import BASE_URL
 import allure
 
 class MainPage(BasePage):
-    @allure.step('Открываем главную страницу')
     def open(self):
-        self.driver.get(BASE_URL)
+        self.open_url()
 
     @allure.step('Кликаем на кнопку заказать в заголовке')
     def click_order_header_btn(self):
@@ -15,7 +13,7 @@ class MainPage(BasePage):
     @allure.step('Кликаем на кнопку Заказать в теле страницы')
     def click_order_bottom_btn(self):
         element = self.find_element(MainPageLocators.ORDER_BOTTOM_BTN)
-        self.driver.execute_script("arguments[0].scrollIntoView();", element)
+        self.execute_script(element)
         self.click_element(MainPageLocators.ORDER_BOTTOM_BTN)
 
     @allure.step('Кликаем на вопрос "{question_index}"')
@@ -23,7 +21,7 @@ class MainPage(BasePage):
         questions = MainPageLocators.QUESTIONS
         question_locator = questions[question_index]
         element = self.find_element(question_locator)
-        self.driver.execute_script("arguments[0].scrollIntoView();", element)
+        self.execute_script(element)
         self.click_element(questions[question_index])
 
     @allure.step('Получение текста ответа')

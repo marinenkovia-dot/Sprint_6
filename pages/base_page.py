@@ -1,5 +1,6 @@
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from data import BASE_URL
 import allure
 
 class BasePage:
@@ -7,13 +8,25 @@ class BasePage:
         self.driver = driver
         self.wait = WebDriverWait(driver, 10)
 
+    @allure.step('Получаем текущий URL')
+    def current_url(self):
+        return self.driver.current_url
+
+    @allure.step('Ждём загрузку')
+    def wait_element(self, element):
+        self.wait.until(element)
+
+    @allure.step('Открываем главную страницу')
+    def open_url(self):
+        self.driver.get(BASE_URL)
+
+    @allure.step('Скролим до элемента')
+    def execute_script(self, element):
+        self.driver.execute_script("arguments[0].scrollIntoView();", element)
+
     @allure.step('Ищем элемент "{locator}"')
     def find_element(self, locator):
         return self.wait.until(EC.presence_of_element_located(locator))
-
-    #@allure.step('Ищем элементы {}')
-    #def find_elements(self, locator):
-        #return self.wait.until(EC.presence_of_all_elements_located(locator))
 
     @allure.step('Кликаем на локатор "{locator}"')
     def click_element(self, locator):
