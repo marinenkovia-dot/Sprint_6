@@ -26,7 +26,7 @@ class TestRedirects:
 
         main_page.switch_to_new_window()
 
-        main_page.wait_element(lambda d: DZEN_URL in d.current_url)
+        main_page.wait_url(DZEN_URL)
 
         c_url = main_page.current_url()
         assert DZEN_URL in c_url, f"Ожидался редирект на Дзен, получен URL: {c_url}"

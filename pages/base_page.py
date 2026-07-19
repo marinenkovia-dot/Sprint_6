@@ -12,16 +12,16 @@ class BasePage:
     def current_url(self):
         return self.driver.current_url
 
-    @allure.step('Ждём загрузку')
+    @allure.step('Ждём загрузку элемента')
     def wait_element(self, element):
-        self.wait.until(element)
+        self.wait.until(EC.visibility_of_element_located(element))
 
     @allure.step('Открываем главную страницу')
     def open_url(self):
         self.driver.get(BASE_URL)
 
     @allure.step('Скролим до элемента')
-    def execute_script(self, element):
+    def scroll(self, element):
         self.driver.execute_script("arguments[0].scrollIntoView();", element)
 
     @allure.step('Ищем элемент "{locator}"')
@@ -51,3 +51,7 @@ class BasePage:
             if window != current_window:
                 self.driver.switch_to.window(window)
                 break
+
+    @allure.step('Ожидание, пока URL не будет содержать ожидаемый текст')
+    def wait_url(self, expected_text):
+        self.wait.until(lambda d: expected_text in d.current_url)

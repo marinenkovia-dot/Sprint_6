@@ -13,7 +13,7 @@ class MainPage(BasePage):
     @allure.step('Кликаем на кнопку Заказать в теле страницы')
     def click_order_bottom_btn(self):
         element = self.find_element(MainPageLocators.ORDER_BOTTOM_BTN)
-        self.execute_script(element)
+        self.scroll(element)
         self.click_element(MainPageLocators.ORDER_BOTTOM_BTN)
 
     @allure.step('Кликаем на вопрос "{question_index}"')
@@ -21,7 +21,7 @@ class MainPage(BasePage):
         questions = MainPageLocators.QUESTIONS
         question_locator = questions[question_index]
         element = self.find_element(question_locator)
-        self.execute_script(element)
+        self.scroll(element)
         self.click_element(questions[question_index])
 
     @allure.step('Получение текста ответа')
